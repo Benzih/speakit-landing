@@ -73,7 +73,8 @@
         <h2>Delete it yourself, in the app</h2>
         <ol>
             <li>Open SpeakIt and go to <strong>Settings</strong>.</li>
-            <li>Make sure you are signed in, then tap <strong>Delete account</strong> and confirm.</li>
+            <li>If you are signed in, tap <strong>Delete account</strong> and confirm.</li>
+            <li>If you never signed in, tap <strong>Delete my data</strong> and confirm. It deletes your player record and files the same analytics deletion request. (If you are signed in, Delete my data keeps your sign-in account and your Friends data.)</li>
         </ol>
         <p>If the app asks you to sign in again first, that is a security check by our sign-in provider &mdash; sign in and tap Delete account again.</p>
 
@@ -87,16 +88,17 @@
         <h2>What is deleted</h2>
         <ul>
             <li>Your sign-in account (email, name, profile picture and sign-in provider).</li>
-            <li>Your private player record: the anonymous ID, last online, country, typed names, leaderboard entry IDs, progress and the progress copy used to restore after a reinstall.</li>
-            <li>Your Friends data, if you used Friends: your game progress shared with friends, your approximate area, your friend codes and your friend links.</li>
+            <li>Your private player record: last online, country, typed names, leaderboard entry IDs, progress and the progress copy used to restore after a reinstall.</li>
+            <li>Your Friends data, if you used Friends: your game progress shared with friends, your approximate area, your nickname, friend codes, friend links, requests and blocks.</li>
             <li>In current versions of the app: the analytics already collected under your player id. The app files a deletion request; usually within a week we delete that data from our BigQuery copy and ask Google to delete it from Google Analytics. Deleting needs a connection; if you are offline the app tells you it failed. If only the request could not be sent, the app sends it the next time you open it. With an older version, email us and we will do it within 30 days.</li>
         </ul>
 
         <h2>What is not deleted</h2>
         <ul>
-            <li><strong>Game progress on your phone</strong> stays on that phone. To remove it, reset progress in Settings or uninstall the app.</li>
-            <li><strong>Leaderboard entries</strong> are not linked to your account, so they are not removed automatically. Email us and we will remove them.</li>
-            <li><strong>Problem reports</strong> you sent contain no account details and are kept as long as needed to fix the problem.</li>
+            <li><strong>Game progress on your phone</strong> stays on that phone. If you keep using the app after deleting, it creates a new player record and copies that progress into it. To avoid this, reset your progress in Settings first, or uninstall the app right after deleting.</li>
+            <li><strong>Leaderboard entries</strong> are not removed automatically. Email us and we will remove them; ask before you delete, or send the name, score and date shown on the entry.</li>
+            <li><strong>Problem reports</strong> you sent contain no account details and are kept as long as needed to fix the problem. <strong>Reports about another player</strong> hold both account IDs, the nickname and the reason, and are kept as long as needed to deal with abuse; email us to ask.</li>
+            <li><strong>The random anonymous sign-in ID</strong> of someone who never signed in may remain in Firebase with no data attached. If you played before signing in to an account you already had, that earlier anonymous record is separate; email us about it.</li>
             <li><strong>Your Facebook authorization</strong> stays on Facebook&rsquo;s side; remove SpeakIt in Facebook&rsquo;s &ldquo;Apps and websites&rdquo; settings.</li>
             <li><strong>Duel rooms</strong> are deleted automatically, normally within 2 days of being created.</li>
             <li><strong>Crash data</strong> held by Google expires after a limited period set by Google (about 90 days). <strong>Analytics</strong> not covered by a deletion request (for example, from an older version of the app) expires after at most 14 months.</li>
