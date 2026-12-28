@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>SpeakIt</title>
+<!-- The page behind speakit.gg/f/?c=ABCDEFGH: the link the app shares and the QR code of a friend code.
+     It shows the code, copies it, and says where to type it. Nothing is sent or stored. The words are the app's own strings. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#1A0A2E 0%,#3D1F6D 50%,#6C3FBF 100%);color:#fff;padding:24px 16px}
+main{width:100%;max-width:420px;text-align:center}
+h1{font-size:2.6rem;font-weight:900;color:#FFD700;margin-bottom:20px;direction:ltr}
+.box{background:#1E1E2C;border:2px solid #FFD700;border-radius:24px;padding:24px 16px}
+h2{font-size:1.25rem;margin-bottom:16px}
+#code{font:700 2rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;direction:ltr;user-select:all;-webkit-user-select:all;margin-bottom:16px}
+button{font:700 1.1rem inherit;font-family:inherit;color:#1A0A2E;background:#FFD700;border:0;border-radius:28px;min-height:52px;width:100%;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#path{margin-top:18px;line-height:1.6;color:#E0D6F0}
+a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height:44px}
+</style>
+</head>
+<body>
+<main>
+<h1>SpeakIt</h1>
+<div class="box">
+<h2 id="title"></h2>
+<div id="code" hidden></div>
+<button id="copy" type="button" hidden></button>
+<p id="path"></p>
+</div>
+<a href="/">speakit.gg</a>
+</main>
+<script>
+(function () {
+  // friends · add a friend by code · got a friend code? · copy · code copied
+  var T = {
+    en: ["Friends", "Add a friend by code", "Got a friend code?", "Copy", "Code copied"],
+    he: ["חברים", "הוספת חבר לפי קוד", "יש לכם קוד מחבר?", "העתקה", "הקוד הועתק"],
+    ar: ["الأصدقاء", "إضافة صديق بالرمز", "هل لديك رمز صداقة؟", "نسخ", "تم نسخ الرمز"],
+    de: ["Freunde", "Freund per Code hinzufügen", "Hast du einen Freundescode?", "Kopieren", "Code kopiert"],
+    es: ["Amigos", "Agregar un amigo con código", "¿Tienes un código de amigo?", "Copiar", "Código copiado"],
+    fr: ["Amis", "Ajouter un ami avec un code", "Tu as un code ami ?", "Copier", "Code copié"],
+    hi: ["दोस्त", "कोड से दोस्त जोड़ें", "क्या आपके पास फ़्रेंड कोड है?", "कॉपी करें", "कोड कॉपी हो गया"],
+    id: ["Teman", "Tambah teman dengan kode", "Punya kode pertemanan?", "Salin", "Kode disalin"],
+    it: ["Amici", "Aggiungi un amico con il codice", "Hai un codice amico?", "Copia", "Codice copiato"],
+    pt: ["Amigos", "Adicionar amigo por código", "Tem um código de amigo?", "Copiar", "Código copiado"],
+    tr: ["Arkadaşlar", "Kodla arkadaş ekle", "Arkadaş kodun var mı?", "Kopyala", "Kod kopyalandı"]
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if (lang === "iw") lang = "he";
+  if (lang === "in") lang = "id";
+  if (!T[lang]) lang = "en";
+  var t = T[lang], rtl = lang === "he" || lang === "ar", $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? "rtl" : "ltr";
+  $("title").textContent = t[2];
+  $("path").textContent = ["SpeakIt", t[0], t[1]].join(rtl ? " ← " : " → ");
+  var m = /[?&]c=([A-Za-z0-9]{4})-?([A-Za-z0-9]{4})(?:&|$)/.exec(location.search);
+  if (!m) return;
+  var shown = (m[1] + "-" + m[2]).toUpperCase(), code = $("code"), copy = $("copy");
+  code.textContent = shown;
+  copy.textContent = t[3];
+  code.hidden = copy.hidden = false;
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = t[4] + " ✓"; };
+    var pick = function () {   // an old browser, or one that refuses: the code is selected and copied the old way
+      var r = document.createRange(), s = getSelection();
+      r.selectNodeContents(code); s.removeAllRanges(); s.addRange(r);
+      try { if (document.execCommand("copy")) done(); } catch (e) { }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shown).then(done, pick); else pick();
+  });
+})();
+</script>
+</body>
+</html>
