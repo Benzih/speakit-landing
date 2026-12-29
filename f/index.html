@@ -7,7 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>SpeakIt</title>
 <!-- The page behind speakit.gg/f/?c=ABCDEFGH, the link the app shares. The message beside the link carries the nickname; the page says where
-     to search for it. Nothing is sent or stored. The words are the app's own strings. -->
+     to search for it. On an iPhone or iPad a button opens the app, which makes the two of you friends by the code (Benzi 29.12.2026: whoever
+     I invited becomes a friend by himself). Nothing is sent or stored. The words are the app's own strings. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;
@@ -17,6 +18,9 @@ h1{font-size:2.6rem;font-weight:900;color:#FFD700;margin-bottom:20px;direction:l
 .box{background:#1E1E2C;border:2px solid #FFD700;border-radius:24px;padding:24px 16px}
 h2{font-size:1.25rem;margin-bottom:16px}
 #path{margin-top:18px;line-height:1.6;color:#E0D6F0}
+#open{display:block;margin:0 0 8px;background:#FFD700;color:#1A0A2E;font-weight:900;font-size:1.2rem;border-radius:16px;text-decoration:none;padding:6px 12px}
+#get{margin-bottom:22px;line-height:1.5;color:#E0D6F0}
+[hidden]{display:none!important}
 a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height:44px}
 </style>
 </head>
@@ -24,6 +28,8 @@ a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height
 <main>
 <h1>SpeakIt</h1>
 <div class="box">
+<a id="open" hidden></a>
+<p id="get" hidden></p>
 <h2 id="title"></h2>
 <p id="path"></p>
 </div>
@@ -33,17 +39,17 @@ a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height
 (function () {
   // play with friends · find friends · the sentence (the message itself carries the nickname; nobody types a code)
   var T = {
-    en: ["Play with Friends", "Find friends", "Search for your friend by the nickname in the message"],
-    he: ["שחק עם חברים", "מציאת חברים", "חפשו את החבר לפי הכינוי שבהודעה"],
-    ar: ["العب مع أصدقاء", "البحث عن أصدقاء", "ابحث عن صديقك بالاسم المستعار الموجود في الرسالة"],
-    de: ["Mit Freunden spielen", "Freunde finden", "Suche deinen Freund über den Spitznamen in der Nachricht"],
-    es: ["Jugar con amigos", "Buscar amigos", "Busca a tu amigo por el apodo del mensaje"],
-    fr: ["Jouer avec des amis", "Trouver des amis", "Cherche ton ami avec le pseudo du message"],
-    hi: ["दोस्तों के साथ खेलें", "दोस्त खोजें", "संदेश में दिए निकनेम से अपने दोस्त को खोजें"],
-    id: ["Main dengan Teman", "Cari teman", "Cari temanmu dengan nama panggilan di pesan"],
-    it: ["Gioca con amici", "Trova amici", "Cerca il tuo amico con il nickname nel messaggio"],
-    pt: ["Jogar com amigos", "Encontrar amigos", "Procure o seu amigo pelo apelido da mensagem"],
-    tr: ["Arkadaşlarla Oyna", "Arkadaş bul", "Arkadaşını mesajdaki takma adla ara"]
+    en: ["Play with Friends", "Find friends", "Search for your friend by the nickname in the message", "Open in SpeakIt", "No game yet? Install SpeakIt, then press the link again."],
+    he: ["שחק עם חברים", "מציאת חברים", "חפשו את החבר לפי הכינוי שבהודעה", "פתחו את SpeakIt", "עוד אין לכם את המשחק? התקינו את SpeakIt ולחצו שוב על הקישור."],
+    ar: ["العب مع أصدقاء", "البحث عن أصدقاء", "ابحث عن صديقك بالاسم المستعار الموجود في الرسالة", "افتح في SpeakIt", "ليست لديك اللعبة بعد؟ ثبّت SpeakIt ثم اضغط على الرابط مرة أخرى."],
+    de: ["Mit Freunden spielen", "Freunde finden", "Suche deinen Freund über den Spitznamen in der Nachricht", "In SpeakIt öffnen", "Noch kein Spiel? Installiere SpeakIt und tippe dann noch einmal auf den Link."],
+    es: ["Jugar con amigos", "Buscar amigos", "Busca a tu amigo por el apodo del mensaje", "Abrir en SpeakIt", "¿Aún no tienes el juego? Instala SpeakIt y vuelve a tocar el enlace."],
+    fr: ["Jouer avec des amis", "Trouver des amis", "Cherche ton ami avec le pseudo du message", "Ouvrir dans SpeakIt", "Pas encore le jeu ? Installe SpeakIt, puis touche à nouveau le lien."],
+    hi: ["दोस्तों के साथ खेलें", "दोस्त खोजें", "संदेश में दिए निकनेम से अपने दोस्त को खोजें", "SpeakIt में खोलें", "अभी गेम नहीं है? SpeakIt इंस्टॉल करें, फिर लिंक को दोबारा दबाएँ।"],
+    id: ["Main dengan Teman", "Cari teman", "Cari temanmu dengan nama panggilan di pesan", "Buka di SpeakIt", "Belum punya gamenya? Pasang SpeakIt, lalu ketuk tautannya lagi."],
+    it: ["Gioca con amici", "Trova amici", "Cerca il tuo amico con il nickname nel messaggio", "Apri in SpeakIt", "Non hai ancora il gioco? Installa SpeakIt, poi tocca di nuovo il link."],
+    pt: ["Jogar com amigos", "Encontrar amigos", "Procure o seu amigo pelo apelido da mensagem", "Abrir no SpeakIt", "Ainda não tem o jogo? Instale o SpeakIt e toque no link de novo."],
+    tr: ["Arkadaşlarla Oyna", "Arkadaş bul", "Arkadaşını mesajdaki takma adla ara", "SpeakIt'te aç", "Oyun henüz yok mu? SpeakIt'i yükle, sonra bağlantıya tekrar dokun."]
   };
   var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
   if (lang === "iw") lang = "he";
@@ -52,6 +58,13 @@ a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height
   var t = T[lang], rtl = lang === "he" || lang === "ar", $ = function (id) { return document.getElementById(id); };
   document.documentElement.lang = lang;
   document.documentElement.dir = rtl ? "rtl" : "ltr";
+  // only A-Z and 0-9 of the code ever reach the app link; no code or another kind of device: the page stays as it was
+  var m = /[?&]c=([A-Za-z0-9]{4,16})(?:&|$)/.exec(location.search);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (m && ios) {
+    $("open").href = "speakit://f?c=" + m[1].toUpperCase(); $("open").textContent = t[3]; $("open").hidden = false;
+    $("get").textContent = t[4]; $("get").hidden = false;
+  }
   $("title").textContent = t[2];
   $("path").textContent = ["SpeakIt", t[0], t[1]].join(rtl ? " ← " : " → ");
 })();
