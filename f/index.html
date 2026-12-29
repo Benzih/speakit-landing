@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>SpeakIt</title>
 <!-- The page behind speakit.gg/f/?c=ABCDEFGH, the link the app shares. The message beside the link carries the nickname; the page says where
-     to search for it. On an iPhone or iPad a button opens the app, which makes the two of you friends by the code (Benzi 29.12.2026: whoever
+     to search for it. On an iPhone, an iPad or an Android phone a button opens the app, which makes the two of you friends by the code (Benzi 29.12.2026: whoever
      I invited becomes a friend by himself). Nothing is sent or stored. The words are the app's own strings. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -61,7 +61,7 @@ a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height
   // only A-Z and 0-9 of the code ever reach the app link; no code or another kind of device: the page stays as it was
   var m = /[?&]c=([A-Za-z0-9]{4,16})(?:&|$)/.exec(location.search);
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  if (m && ios) {
+  if (m && (ios || /Android/.test(navigator.userAgent))) {
     $("open").href = "speakit://f?c=" + m[1].toUpperCase(); $("open").textContent = t[3]; $("open").hidden = false;
     $("get").textContent = t[4]; $("get").hidden = false;
   }
