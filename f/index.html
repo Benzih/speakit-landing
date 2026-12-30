@@ -8,7 +8,8 @@
 <title>SpeakIt</title>
 <!-- The page behind speakit.gg/f/?c=ABCDEFGH, the link the app shares. The message beside the link carries the nickname; the page says where
      to search for it. On an iPhone, an iPad or an Android phone a button opens the app, which makes the two of you friends by the code (Benzi 29.12.2026: whoever
-     I invited becomes a friend by himself). Nothing is sent or stored. The words are the app's own strings. -->
+     I invited becomes a friend by himself). With &r=ROOM the link is an invitation to that game room: the app joins it, and the page shows
+     the room's code (Benzi 30.12.2026). Nothing is sent or stored. The words are the app's own strings. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;
@@ -20,6 +21,7 @@ h2{font-size:1.25rem;margin-bottom:16px}
 #path{margin-top:18px;line-height:1.6;color:#E0D6F0}
 #open{display:block;margin:0 0 8px;background:#FFD700;color:#1A0A2E;font-weight:900;font-size:1.2rem;border-radius:16px;text-decoration:none;padding:6px 12px}
 #get{margin-bottom:22px;line-height:1.5;color:#E0D6F0}
+#path.room{font-size:2rem;font-weight:900;letter-spacing:.2em;direction:ltr;color:#FFD700}
 [hidden]{display:none!important}
 a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height:44px}
 </style>
@@ -60,13 +62,15 @@ a{color:#E0D6F0;display:inline-block;margin-top:22px;min-height:44px;line-height
   document.documentElement.dir = rtl ? "rtl" : "ltr";
   // only A-Z and 0-9 of the code ever reach the app link; no code or another kind of device: the page stays as it was
   var m = /[?&]c=([A-Za-z0-9]{4,16})(?:&|$)/.exec(location.search);
+  var room = /[?&]r=([A-Za-z0-9]{4})(?:&|$)/.exec(location.search);
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (m && (ios || /Android/.test(navigator.userAgent))) {
-    $("open").href = "speakit://f?c=" + m[1].toUpperCase(); $("open").textContent = t[3]; $("open").hidden = false;
+    $("open").href = "speakit://f?c=" + m[1].toUpperCase() + (room ? "&r=" + room[1].toUpperCase() : ""); $("open").textContent = t[3]; $("open").hidden = false;
     $("get").textContent = t[4]; $("get").hidden = false;
   }
-  $("title").textContent = t[2];
-  $("path").textContent = ["SpeakIt", t[0], t[1]].join(rtl ? " ← " : " → ");
+  $("title").textContent = room ? t[0] : t[2];
+  $("path").textContent = room ? room[1].toUpperCase() : ["SpeakIt", t[0], t[1]].join(rtl ? " ← " : " → ");
+  if (room) $("path").className = "room";
 })();
 </script>
 </body>
